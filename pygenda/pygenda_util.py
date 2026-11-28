@@ -45,8 +45,11 @@ class Occurrence:
             return self
         start_dt = self.en['DTSTART'].dt
         if not isinstance(start_dt, datetime) or start_dt.tzinfo is None:
-            ret_dt = self.dt.astimezone(get_local_tz())
-            ret_dt = ret_dt.replace(tzinfo=None)
+            if self.dt.tzinfo is None:
+                ret_dt = self.dt
+            else:
+                ret_dt = self.dt.astimezone(get_local_tz())
+                ret_dt = ret_dt.replace(tzinfo=None)
         else:
             # Both start & occurrence dates are datetimes, start has tzinfo
             if self.dt.tzinfo == start_dt.tzinfo:
