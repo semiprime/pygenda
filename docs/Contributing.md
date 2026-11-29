@@ -79,9 +79,8 @@ Code fixes/additions are welcome. If you need some ideas:
 
 * Update the "Today" marker at midnight (or if the date changes).
 
-* Deleting a repeated item: Add the choice to "delete all occurrences"
-  or "delete only this occurrence" when the user tries to delete a
-  repeating item.
+* Deleting a repeated item: Add options to "delete this and all earlier
+  occurrences" and "delete this and all later occurrences"
 
 * Allow the user to customise the softkeys.
 
