@@ -4,6 +4,18 @@ Summary – see git history for full details.
 
 Most recent releases at the top.
 
+v0.3.11
+-------
+2026-11-29
+
+* Bug fix: fixed deleting non-repeating timed events in Python 3.5
+  (hence Gemian on Gemini PDA).
+* Fixed build bugs in clipboard library & updated docs.
+* Added checks for null pointers in clipboard library code.
+* In event dialog: if there are >3 exception dates, show first two
+  followed by "+ n more". Fixes bug where dialog becomes too wide.
+* Added changelog.md.
+
 v0.3.10
 -------
 2026-10-25
