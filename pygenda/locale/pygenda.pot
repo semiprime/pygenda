@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Pygenda\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-17 09:41+0200\n"
+"POT-Creation-Date: 2026-11-29 00:07+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -166,7 +166,7 @@ msgstr ""
 msgid "Repeats:"
 msgstr ""
 
-#: pygenda_dialog_entryprops.py:215 ui/dialog_event.ui:990
+#: pygenda_dialog_entryprops.py:215 ui/dialog_event.ui:989
 #: ui/dialog_todo.ui:207
 msgid "Status:"
 msgstr ""
@@ -311,21 +311,25 @@ msgstr ""
 msgid "Edit Event"
 msgstr ""
 
-#: pygenda_dialog_event.py:1288 pygenda_dialog_event.py:1766
+#: pygenda_dialog_event.py:1286
+msgid " + {:d} more"
+msgstr ""
+
+#: pygenda_dialog_event.py:1293 pygenda_dialog_event.py:1771
 #: pygenda_dialog_import.py:197 ui/dialog_event.ui:423 ui/dialog_event.ui:735
-#: ui/dialog_event.ui:1008 ui/dialog_todo.ui:185 ui/dialog_todo.ui:224
+#: ui/dialog_event.ui:1007 ui/dialog_todo.ui:185 ui/dialog_todo.ui:224
 msgid "None"
 msgstr ""
 
-#: pygenda_dialog_event.py:1799
+#: pygenda_dialog_event.py:1804
 msgid "Exception dates"
 msgstr ""
 
-#: pygenda_dialog_event.py:1816
+#: pygenda_dialog_event.py:1821
 msgid "Add date"
 msgstr ""
 
-#: pygenda_dialog_event.py:1837
+#: pygenda_dialog_event.py:1842
 msgid "Remove date(s)"
 msgstr ""
 
@@ -658,15 +662,15 @@ msgstr ""
 msgid "Exceptions:"
 msgstr ""
 
-#: ui/dialog_event.ui:787
+#: ui/dialog_event.ui:786
 msgid "Repeats"
 msgstr ""
 
-#: ui/dialog_event.ui:812
+#: ui/dialog_event.ui:811
 msgid "Alarm(s) set:"
 msgstr ""
 
-#: ui/dialog_event.ui:899
+#: ui/dialog_event.ui:898
 msgid ""
 "<span weight=\"bold\">Warning:</span> Pygenda will <span style=\"italic\" "
 "weight=\"bold\">not</span> sound/display alarms.\n"
@@ -674,35 +678,35 @@ msgid ""
 "(To remove this warning, see the documentation.)"
 msgstr ""
 
-#: ui/dialog_event.ui:913
+#: ui/dialog_event.ui:912
 msgid "Understood"
 msgstr ""
 
-#: ui/dialog_event.ui:944
+#: ui/dialog_event.ui:943
 msgid "Alarms"
 msgstr ""
 
-#: ui/dialog_event.ui:961
+#: ui/dialog_event.ui:960
 msgid "Location:"
 msgstr ""
 
-#: ui/dialog_event.ui:1009
+#: ui/dialog_event.ui:1008
 msgid "Tentative"
 msgstr ""
 
-#: ui/dialog_event.ui:1010
+#: ui/dialog_event.ui:1009
 msgid "Confirmed"
 msgstr ""
 
-#: ui/dialog_event.ui:1011 ui/dialog_todo.ui:228
+#: ui/dialog_event.ui:1010 ui/dialog_todo.ui:228
 msgid "Cancelled"
 msgstr ""
 
-#: ui/dialog_event.ui:1024 ui/dialog_todo.ui:318
+#: ui/dialog_event.ui:1023 ui/dialog_todo.ui:318
 msgid "Notes:"
 msgstr ""
 
-#: ui/dialog_event.ui:1074 ui/dialog_todo.ui:368
+#: ui/dialog_event.ui:1073 ui/dialog_todo.ui:368
 msgid "Details"
 msgstr ""
 

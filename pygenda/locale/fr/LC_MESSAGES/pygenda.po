@@ -21,8 +21,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Pygenda\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-17 09:41+0200\n"
-"PO-Revision-Date: 2026-10-17 14:33+0200\n"
+"POT-Creation-Date: 2026-11-29 00:07+0100\n"
+"PO-Revision-Date: 2026-11-29 00:15+0100\n"
 "Last-Translator: Matthew Lewis <pygenda@semiprime.com>\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
@@ -166,7 +166,7 @@ msgstr " ;"
 msgid "Repeats:"
 msgstr "Répétition :"
 
-#: pygenda_dialog_entryprops.py:215 ui/dialog_event.ui:990
+#: pygenda_dialog_entryprops.py:215 ui/dialog_event.ui:989
 #: ui/dialog_todo.ui:207
 msgid "Status:"
 msgstr "Statut :"
@@ -311,21 +311,25 @@ msgstr "Nouvel évènement"
 msgid "Edit Event"
 msgstr "Modifier évènement"
 
-#: pygenda_dialog_event.py:1288 pygenda_dialog_event.py:1766
+#: pygenda_dialog_event.py:1286
+msgid " + {:d} more"
+msgstr " + {:d} de plus"
+
+#: pygenda_dialog_event.py:1293 pygenda_dialog_event.py:1771
 #: pygenda_dialog_import.py:197 ui/dialog_event.ui:423 ui/dialog_event.ui:735
-#: ui/dialog_event.ui:1008 ui/dialog_todo.ui:185 ui/dialog_todo.ui:224
+#: ui/dialog_event.ui:1007 ui/dialog_todo.ui:185 ui/dialog_todo.ui:224
 msgid "None"
 msgstr "Rien"
 
-#: pygenda_dialog_event.py:1799
+#: pygenda_dialog_event.py:1804
 msgid "Exception dates"
 msgstr "Dates omises"
 
-#: pygenda_dialog_event.py:1816
+#: pygenda_dialog_event.py:1821
 msgid "Add date"
 msgstr "Ajouter date"
 
-#: pygenda_dialog_event.py:1837
+#: pygenda_dialog_event.py:1842
 msgid "Remove date(s)"
 msgstr "Retirer date(s)"
 
@@ -646,15 +650,15 @@ msgstr "Jusqu’à :"
 msgid "Exceptions:"
 msgstr "Dates omises :"
 
-#: ui/dialog_event.ui:787
+#: ui/dialog_event.ui:786
 msgid "Repeats"
 msgstr "Répétitions"
 
-#: ui/dialog_event.ui:812
+#: ui/dialog_event.ui:811
 msgid "Alarm(s) set:"
 msgstr "Alarme(s) activée(s) :"
 
-#: ui/dialog_event.ui:899
+#: ui/dialog_event.ui:898
 msgid ""
 "<span weight=\"bold\">Warning:</span> Pygenda will <span style=\"italic\" "
 "weight=\"bold\">not</span> sound/display alarms.\n"
@@ -666,35 +670,35 @@ msgstr ""
 "Il faut un programme séparé pour activer des alarmes.\n"
 "(Pour désactiver cet avertissement, voir la documentation.)"
 
-#: ui/dialog_event.ui:913
+#: ui/dialog_event.ui:912
 msgid "Understood"
 msgstr "Je comprends"
 
-#: ui/dialog_event.ui:944
+#: ui/dialog_event.ui:943
 msgid "Alarms"
 msgstr "Alarmes"
 
-#: ui/dialog_event.ui:961
+#: ui/dialog_event.ui:960
 msgid "Location:"
 msgstr "Lieu :"
 
-#: ui/dialog_event.ui:1009
+#: ui/dialog_event.ui:1008
 msgid "Tentative"
 msgstr "Provisoire"
 
-#: ui/dialog_event.ui:1010
+#: ui/dialog_event.ui:1009
 msgid "Confirmed"
 msgstr "Confirmé"
 
-#: ui/dialog_event.ui:1011 ui/dialog_todo.ui:228
+#: ui/dialog_event.ui:1010 ui/dialog_todo.ui:228
 msgid "Cancelled"
 msgstr "Annulé"
 
-#: ui/dialog_event.ui:1024 ui/dialog_todo.ui:318
+#: ui/dialog_event.ui:1023 ui/dialog_todo.ui:318
 msgid "Notes:"
 msgstr "Notes :"
 
-#: ui/dialog_event.ui:1074 ui/dialog_todo.ui:368
+#: ui/dialog_event.ui:1073 ui/dialog_todo.ui:368
 msgid "Details"
 msgstr "Détails"
 
