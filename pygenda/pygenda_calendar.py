@@ -1022,6 +1022,8 @@ class Calendar:
         # Return list of Occurrence objects in range start <= . < stop.
         # Designed to be called by View classes to get events in range.
         # Needs to also return events that last/end over range??
+        if isinstance(start, dt_datetime) or isinstance(stop, dt_datetime):
+            raise(ValueError("Start and stop must be dates, not datetimes"))
         ret_list = []
         if include_single:
             cls._update_entry_norep_list()
