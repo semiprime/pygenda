@@ -1436,7 +1436,10 @@ class EventDialogController:
                     count = cls.get_repeat_occurrences()
                 else:
                     until = cls.wid_rep_enddt.get_date_or_none()
-        ei.set_repeat_info(reptype if not anniv else 'YEARLY', interval=inter, count=count, until=until, byday=byday, bymonth=bymonth, bymonthday=bymonthday, except_list=cls._get_exceptions_list_for_type(), anniv=anniv)
+
+        except_list = None if anniv else cls._get_exceptions_list_for_type()
+
+        ei.set_repeat_info(reptype if not anniv else 'YEARLY', interval=inter, count=count, until=until, byday=byday, bymonth=bymonth, bymonthday=bymonthday, except_list=except_list, anniv=anniv)
 
 
     @classmethod
