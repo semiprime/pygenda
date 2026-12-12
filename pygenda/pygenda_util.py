@@ -394,6 +394,16 @@ def test_anniversary(ev:iCal.Event) -> int:
     except KeyError:
         return 0 # No RRULE or no FREQ, so not a repeating entry
 
+    # By definition, Anniversaries cannot have exceptions
+    if 'EXDATE' in ev:
+        # Check it's not an empty collection of exceptions
+        exdt = ev['EXDATE']
+        if isinstance(exdt,list):
+            if len(exdt)>0:
+                return 0
+        elif len(exdt.dts)>0:
+            return 0
+
     expected = 1
     if 'INTERVAL' in rr:
         if int(rr['INTERVAL'][0]) != 1:
