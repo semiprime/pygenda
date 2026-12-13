@@ -387,16 +387,16 @@ class Calendar:
 
 
     @classmethod
-    def paste_entry(cls, exen:Union[iEvent,iTodo], e_type:int=None, dt_start:dt_date=None, e_cats:Union[list,bool,None]=True)-> Union[iEvent,iTodo]:
+    def paste_entry(cls, en:Union[iEvent,iTodo], e_type:int=None, dt_paste:dt_date=None, e_cats:Union[list,bool,None]=True)-> Union[iEvent,iTodo]:
         # Paste - a wrapper fn around _new_entry_from_example()
-        r = cls._new_entry_from_example(exen, e_type=e_type, dt_start=dt_start, e_cats=e_cats)
+        r = cls._new_entry_from_example(en, e_type=e_type, dt_start=dt_paste, e_cats=e_cats)
         return r
 
 
     @classmethod
-    def import_entry(cls, exen:Union[iEvent,iTodo], cal_idx:int, cats:Optional[list]=None)-> Union[iEvent,iTodo]:
+    def import_entry(cls, en:Union[iEvent,iTodo], cal_idx:int, cats:Optional[list]=None)-> Union[iEvent,iTodo]:
         # Import - a wrapper fn around _new_entry_from_example()
-        return cls._new_entry_from_example(exen, e_cats=cats, cal_idx=cal_idx, use_ex_uid_created=True, use_ex_rpts=True, use_ex_alarms=False)
+        return cls._new_entry_from_example(en, e_cats=cats, cal_idx=cal_idx, use_ex_uid_created=True, use_ex_rpts=True, use_ex_alarms=False)
 
 
     @staticmethod
