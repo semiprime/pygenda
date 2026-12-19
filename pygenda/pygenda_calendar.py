@@ -36,12 +36,12 @@ import tempfile
 from typing import Optional, Union, Tuple, List, Any, Set
 from copy import deepcopy
 from math import ceil
-from calendar import monthrange
+from calendar import monthrange, isleap
 from string import punctuation as str_punctuation
 
 # Pygenda components
 from .pygenda_config import Config
-from .pygenda_util import Occurrence, dt_lt, dt_lte, datetime_to_date, date_to_datetime, get_local_tz, dt_add_delta, utc_now_stamp
+from .pygenda_util import Occurrence, dt_lt, dt_lte, datetime_to_date, date_to_datetime, get_local_tz, dt_add_delta, utc_now_stamp, test_anniversary
 from .pygenda_entryinfo import EntryInfo
 
 
@@ -388,8 +388,20 @@ class Calendar:
 
     @classmethod
     def paste_entry(cls, en:Union[iEvent,iTodo], e_type:int=None, dt_paste:dt_date=None, e_cats:Union[list,bool,None]=True)-> Union[iEvent,iTodo]:
-        # Paste - a wrapper fn around _new_entry_from_example()
-        r = cls._new_entry_from_example(en, e_type=e_type, dt_start=dt_paste, e_cats=e_cats)
+        # Paste - makes the appropriate call to _new_entry_from_example()
+        if dt_paste is not None and e_type!=EntryInfo.TYPE_TODO and test_anniversary(en)==1:
+            # Pasting an anniversary
+            paste_anniv = True
+            yr = min(dt_paste.year, en['DTSTART'].dt.year)
+            if dt_paste.day==29 and dt_paste.month==2:
+                # Pasting to leap day, so make start year a leap year
+                while not isleap(yr):
+                    yr = (yr&~3) + 4
+            dt_start = dt_paste.replace(year=yr) # type:Optional[dt_date]
+        else:
+            paste_anniv = False
+            dt_start = dt_paste
+        r = cls._new_entry_from_example(en, e_type=e_type, dt_start=dt_start, e_cats=e_cats, use_ex_rpts=paste_anniv)
         return r
 
 
