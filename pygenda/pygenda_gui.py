@@ -956,7 +956,7 @@ class GUI:
         # Handler to implement "cut" from GUI, e.g. cut clicked in menu
         en = cls.views[cls._view_idx].get_cursor_entry()
         if en and 'SUMMARY' in en:
-            if 'RRULE' in en: # repeating entry
+            if 'RRULE' in en and test_anniversary(en)==0: # repeating entry
                 # Need to think about how to implement this from UI side.
                 # Problem: Does user expect single occurrence to be cut, or all?
                 # Maybe bring up dialog "Cut single occurrence, or all repeats?"
