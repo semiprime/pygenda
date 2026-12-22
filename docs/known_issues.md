@@ -192,6 +192,7 @@ Medium
   be circumvented.)
   Not sure about the best way to handle this situation. Might be solved
   if Pygenda can detect changes in the file and re-read it.
+  (Note: using iCal file is not recommended => not major)
 
 * On Gemini & Cosmo, tapping a drop-down box makes it open & instantly
   close. Possibly acting on up & down events. Workaround: press space.
@@ -230,9 +231,6 @@ Minor
   recolour cursor or something.
 
 * Menu shortcuts set in .ui files are not translated (e.g. aller à = ctrl+g)
-
-* If using a iCal file and multiple instances edit the same file, data
-  can be lost (note: using iCal file is not recommended => minor)
 
 * In comboboxes, when in "popped out" state, +/-/</> keys don't work
 
