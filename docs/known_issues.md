@@ -54,11 +54,6 @@ Major
   on first day. (In progress - started on Week View.) (Future: config
   option "next_day_crossover" to determine if an entry crosses over.)
 
-* Cutting repeating events is not implemented. (Not sure how to do UI -
-  probably need to bring up a dialog "Cut just this occurrence, or all
-  repeats?". That then raises question about behaviour when copying
-  repeating events, where currently just one occurrence is copied.)
-
 * Creating/updating new entries in large calendars is unusably slow.
   (In tests, with iCal file, file writing is slow; with CalDAV server
   re-sorting the lists is slow.)
@@ -69,6 +64,12 @@ Major
 
 Medium
 ------
+* When pasting repeating events (except Anniversaries), only one
+  (non-repeating) event is pasted. Need the possibility of pasting
+  a repeated event. Maybe bring up a dialog offering options like
+  repeating/non-repeating, start date, retain/drop/move exceptions.
+  Or use pasted event to seed a new event dialog.
+
 * Should be able to set default calendar (for new entries, pasting).
 
 * Import functionality is work-in-progress (can't replace existing

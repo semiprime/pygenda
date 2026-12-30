@@ -954,18 +954,14 @@ class GUI:
     @classmethod
     def cut_request(cls, *args) -> bool:
         # Handler to implement "cut" from GUI, e.g. cut clicked in menu
-        en = cls.views[cls._view_idx].get_cursor_entry()
-        if en and 'SUMMARY' in en:
-            if 'RRULE' in en and test_anniversary(en)==0: # repeating entry
-                # Need to think about how to implement this from UI side.
-                # Problem: Does user expect single occurrence to be cut, or all?
-                # Maybe bring up dialog "Cut single occurrence, or all repeats?"
-                # Then, do we do the came for Copying repeating entries?
-                # How do we adapt repeats when moved to a different date?
-                print('Warning: Cutting repeating entries not implemented', file=stderr)
+        occ = cls.views[cls._view_idx].get_cursor_occurrence(orig_tz=True)
+        if occ is not None and 'SUMMARY' in occ.en:
+            if 'RRULE' in occ.en and test_anniversary(occ.en)==0:
+                # For non-anniversary repeating entries can cut one/many
+                cls.dialog_deletecutrepeatingentry(occ, cut=True)
                 return True
-            cls._put_entry_on_clipboard(en)
-            Calendar.delete_entry(en)
+            cls._put_entry_on_clipboard(occ.en)
+            Calendar.delete_entry(occ.en)
             cls.view_redraw(en_changes=True)
         return True # don't propagate event
 
