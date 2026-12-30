@@ -86,6 +86,7 @@ class EventDialogController:
     revs_repeat = None
     revs_repeaton = None
     wid_rep_interval = None # type: Gtk.SpinButton
+    wid_rep_interval_unit = None # type: Gtk.Label
     wid_rep_forever = None # type: Gtk.CheckButton
     wid_repeaton_year = None # type: Gtk.ComboBox
     wid_repeaton_month = None # type: Gtk.ComboBox
@@ -229,6 +230,7 @@ class EventDialogController:
         cls.revs_repeaton = cls._revealers_from_ids('revealer_repeaton_l','revealer_repeaton_opts')
 
         cls.wid_rep_interval = GUI._builder.get_object('repeat_interval')
+        cls.wid_rep_interval_unit = GUI._builder.get_object('repeat_interval_unit')
         cls.wid_rep_forever = GUI._builder.get_object('repeat_forever')
         cls.wid_repeaton_year = GUI._builder.get_object('combo_repeaton_year')
         cls.wid_repeaton_month = GUI._builder.get_object('combo_repeaton_month')
@@ -374,11 +376,24 @@ class EventDialogController:
         r_yearly = (st and wid.get_active_id()=='YEARLY') # Boolean
         r_monthly = (st and not r_yearly and wid.get_active_id()=='MONTHLY')
         r_weekly = (st and not (r_yearly or r_monthly) and wid.get_active_id()=='WEEKLY')
+        r_daily = (st and not (r_yearly or r_monthly or r_weekly) and wid.get_active_id()=='DAILY')
         # We assume that repeat-on comboboxes are set up, just make visible
         cls._do_multireveal(cls.revs_repeaton, r_monthly or r_yearly or r_weekly)
         cls.wid_repeaton_year.set_visible(r_yearly)
         cls.wid_repeaton_month.set_visible(r_monthly)
         cls.wid_repeaton_week.set_visible(r_weekly)
+
+        if r_yearly:
+            cls.wid_rep_interval_unit.set_text(_("year(s)"))
+        elif r_monthly:
+            cls.wid_rep_interval_unit.set_text(_("month(s)"))
+        elif r_weekly:
+            cls.wid_rep_interval_unit.set_text(_("week(s)"))
+        elif r_daily:
+            cls.wid_rep_interval_unit.set_text(_("day(s)"))
+        else:
+            cls.wid_rep_interval_unit.set_text("")
+
         return False # propagate event
 
 
