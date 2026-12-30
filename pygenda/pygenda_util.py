@@ -26,6 +26,7 @@ from icalendar.prop import vBoolean
 from datetime import date, time, datetime, timedelta, tzinfo, timezone
 from dateutil import tz as du_tz
 from tzlocal import get_localzone
+from copy import deepcopy
 import locale
 from typing import Tuple, Any, Union, Optional
 
@@ -56,6 +57,27 @@ class Occurrence:
                 return self
             ret_dt = self.dt.astimezone(start_dt.tzinfo)
         return Occurrence(self.en, ret_dt)
+
+    def to_new_single_entry(self) -> Union[iEvent,iTodo]:
+        # Returns an entry equivalent to a non-repeating entry at self.dt
+        if 'DTSTART' not in self.en:
+            raise NameError('Have managed to get an occurrence with no DTSTART')
+        ret = deepcopy(self.en)
+        for attr in ['UID','DTSTART','RRULE','EXDATE']:
+            if attr in ret:
+                del(ret[attr])
+        # Strip all properties starting 'X-' (e.g. anniversary attribs)
+        for attr,_ in self.en.items():
+            if attr[:2] == 'X-':
+                del(ret[attr])
+        occ_dt = self.with_orig_tz().dt
+        dt_diff = occ_dt - self.en['DTSTART'].dt
+        ret.add('DTSTART', occ_dt)
+        for attr in ['DTEND','DUE']:
+            if attr in ret:
+                del(ret[attr])
+                ret.add(attr, self.en[attr].dt + dt_diff)
+        return ret
 
 
 def datetime_to_date(dt:date) -> date:
