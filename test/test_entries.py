@@ -179,7 +179,7 @@ class TestEntries(unittest.TestCase):
         self.check_entry_basic_properties(ev, 'event 04', date(2001,4,30), expected_count=2)
 
         # "Paste" to different date
-        ev3 = Calendar.paste_entry(ev, dt_start=date(2001,5,2))
+        ev3 = Calendar.paste_entry(ev, dt_paste=date(2001,5,2))
         self.check_entry_timestamps_new(ev3)
         self.check_entry_basic_properties(ev3, 'event 04', date(2001,5,2))
         self.assertNotEqual(ev['UID'], ev3['UID'])

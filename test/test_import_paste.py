@@ -179,7 +179,7 @@ class TestImportPaste(unittest.TestCase):
     @staticmethod
     def _do_paste_event(en, targ_date:date):
         # Perform paste call as would happen in "event" views
-        Calendar.paste_entry(en, e_type=EntryInfo.TYPE_EVENT, dt_start=targ_date)
+        Calendar.paste_entry(en, e_type=EntryInfo.TYPE_EVENT, dt_paste=targ_date)
 
 
     @staticmethod
