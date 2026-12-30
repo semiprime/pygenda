@@ -940,7 +940,7 @@ class GUI:
                 if test_anniversary(occ.en) != 0:
                     cls.dialog_deleteanniversary(occ.en)
                 else:
-                    cls.dialog_deleterepeatingentry(occ)
+                    cls.dialog_deletecutrepeatingentry(occ)
             else:
                 cls.dialog_deleteentry(occ.en)
         else:
@@ -1069,16 +1069,29 @@ class GUI:
 
 
     @classmethod
-    def dialog_deleterepeatingentry(cls, occ:Occurrence) -> None:
+    def dialog_deletecutrepeatingentry(cls, occ:Occurrence, cut:bool=False) -> None:
         # Dialog to implement "delete this entry or all" for repeating entries
-        dialog = Gtk.Dialog(title=_('Delete Entry'), parent=cls._window,
+        if cut:
+            dlg_title = _('Cut Entry')
+            dlg_query = _("Cut which occurrences of\n“{:s}”?")
+            dlg_one = _("Cut only this occurrence")
+            dlg_all = _("Cut all occurrences")
+        else:
+            dlg_title = _('Delete Entry')
+            dlg_query = _("Delete which occurrences of\n“{:s}”?")
+            dlg_one = _("Delete only this occurrence")
+            dlg_all = _("Delete all occurrences")
+        dialog = Gtk.Dialog(title=dlg_title, parent=cls._window,
             flags=Gtk.DialogFlags.MODAL|Gtk.DialogFlags.DESTROY_WITH_PARENT,
-            buttons=(Gtk.STOCK_CANCEL, Gtk.ResponseType.CLOSE, Gtk.STOCK_DELETE, Gtk.ResponseType.APPLY))
-        lab = Gtk.Label(_("Delete which occurrences of\n“{:s}”?").format(occ.en['SUMMARY'] if 'SUMMARY' in occ.en else ' ')) # narrow space
+            buttons=(
+                Gtk.STOCK_CANCEL, Gtk.ResponseType.CLOSE,
+                Gtk.STOCK_CUT if cut else Gtk.STOCK_DELETE, Gtk.ResponseType.APPLY)
+                )
+        lab = Gtk.Label(dlg_query.format(occ.en['SUMMARY'] if 'SUMMARY' in occ.en else ' ')) # narrow space
         lab_occ = Gtk.Label(_("Selected occurrence: {:s}").format(occ.dt.strftime(cls.date_formatting_text)))
         cb = Gtk.ComboBoxText()
         if (not dialog or not lab or not lab_occ or not cb):
-            raise NameError('Dialog Delete Repeating creation failure')
+            raise NameError('Dialog Delete/Cut Repeating creation failure')
         dialog.set_resizable(False)
         lab.set_justify(Gtk.Justification.CENTER)
         dlg_content = dialog.get_content_area()
@@ -1086,8 +1099,8 @@ class GUI:
         dlg_content.add(lab)
         dlg_content.add(lab_occ)
         cb.set_halign(Gtk.Align.CENTER)
-        cb.append('one', _("Delete only this occurrence"))
-        cb.append('all', _("Delete all occurrences"))
+        cb.append('one', dlg_one)
+        cb.append('all', dlg_all)
         cb.set_active(0)
         cb.connect('key-press-event', cls._combobox_keypress, Gtk.ResponseType.APPLY)
         dlg_content.add(cb)
@@ -1097,6 +1110,11 @@ class GUI:
         option = cb.get_active_id()
         dialog.destroy()
         if response == Gtk.ResponseType.APPLY:
+            if cut:
+                if option == 'all':
+                    cls._put_entry_on_clipboard(occ.en)
+                elif option == 'one':
+                    cls._put_entry_on_clipboard(occ.to_new_single_entry())
             if option == 'all':
                 Calendar.delete_entry(occ.en)
             elif option == 'one':
